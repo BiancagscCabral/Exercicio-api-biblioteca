@@ -4,7 +4,8 @@
   "description": "Este repositório contém a solução para o exercício de **Arquitetura e Desenvolvimento Back-end**, focado na implementação de uma API RESTful para gerenciamento de livros.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "ts-node src/index.ts"
   },
   "repository": {
     "type": "git",

@@ -1,18 +1,18 @@
 {
   "compilerOptions": {
     "target": "es2016",
-    "module": "commonjs",             /* Essencial para rodar sem erros de import */
+    "module": "commonjs",         
     "moduleResolution": "node",
-    "outDir": "./dist",               /* Onde os arquivos compilados ficarão */
-    "rootDir": "./src",               /* Onde seu código fonte está */
+    "outDir": "./dist",               
+    "rootDir": "./src",               
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
 
-    /* --- Configurações OBRIGATÓRIAS para TypeORM --- */
+    /* Configurações  TypeORM */
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "strictPropertyInitialization": false /* Ajuda a evitar erro de variável não iniciada nas Entidades */
+    "strictPropertyInitialization": false 
   }
 }
