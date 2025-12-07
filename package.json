@@ -1,0 +1,32 @@
+{
+  "name": "exercicio-api-biblioteca",
+  "version": "1.0.0",
+  "description": "Este repositório contém a solução para o exercício de **Arquitetura e Desenvolvimento Back-end**, focado na implementação de uma API RESTful para gerenciamento de livros.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BiancagscCabral/Exercicio-api-biblioteca.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BiancagscCabral/Exercicio-api-biblioteca/issues"
+  },
+  "homepage": "https://github.com/BiancagscCabral/Exercicio-api-biblioteca#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "reflect-metadata": "^0.2.2",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.28"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+# Dependências do Node
+node_modules/
+
+# Arquivos de build (compilados)
+dist/
+build/
+
+# Banco de dados SQLite (não deve ir para o GitHub se for apenas local)
+# Mas como é um exercício escolar, às vezes é útil enviar, mas o ideal é não.
+# Vou deixar comentado. Se quiser ignorar, remova o # da linha abaixo.
+# *.sqlite
+
+# Arquivos de ambiente e logs
+.env
+npm-debug.log
+*.log
+.DS_Store
