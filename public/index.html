@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca API</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1><img src="livro.svg" alt="imagem de livro">Gerenciamento de Biblioteca</h1>
+
+    <div class="card">
+        <h2>Cadastrar Novo Livro</h2>
+        <form id="formLivro">
+            <input type="text" id="titulo" placeholder="Título do Livro" required>
+            <input type="text" id="autor" placeholder="Autor" required>
+            <input type="text" id="isbn" placeholder="ISBN (ex: 978-000...)" required>
+            <input type="number" id="ano" placeholder="Ano de Publicação" required>
+            <label>
+                <input type="checkbox" id="disponivel" checked> Disponível para empréstimo?
+            </label>
+            <button type="submit">Salvar Livro</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Livros Cadastrados <button onclick="carregarLivros()" style="font-size:0.6em; background:#007bff">Atualizar Lista</button></h2>
+        <ul id="listaLivros">
+            <p>Carregando...</p>
+        </ul>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api/livros';
+
+        // O restante do Javascript continua IGUAL ao anterior...
+        // ... (não precisa alterar nada na lógica) ...
+        
+        async function carregarLivros() {
+            const lista = document.getElementById('listaLivros');
+            lista.innerHTML = ''; 
+
+            try {
+                const response = await fetch(API_URL);
+                const livros = await response.json();
+
+                if(livros.length === 0) {
+                    lista.innerHTML = '<p>Nenhum livro cadastrado.</p>';
+                    return;
+                }
+
+                livros.forEach(livro => {
+                    const item = document.createElement('li');
+                    const statusClass = livro.disponivel ? 'disponivel' : 'indisponivel';
+                    const statusText = livro.disponivel ? 'Disponível' : 'Indisponível';
+                    
+                    item.innerHTML = `
+                        <div>
+                            <strong>${livro.titulo}</strong> <span class="badge ${statusClass}">${statusText}</span><br>
+                            <small>${livro.autor} (${livro.anoPublicacao}) - ISBN: ${livro.isbn}</small>
+                        </div>
+                        <button class="delete" onclick="deletarLivro(${livro.id})">Excluir</button>
+                    `;
+                    lista.appendChild(item);
+                });
+            } catch (error) {
+                console.error("Erro ao buscar livros:", error);
+                lista.innerHTML = '<p style="color:red">Erro ao conectar com a API.</p>';
+            }
+        }
+
+        document.getElementById('formLivro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const livro = {
+                titulo: document.getElementById('titulo').value,
+                autor: document.getElementById('autor').value,
+                isbn: document.getElementById('isbn').value,
+                anoPublicacao: Number(document.getElementById('ano').value),
+                disponivel: document.getElementById('disponivel').checked
+            };
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(livro)
+                });
+                document.getElementById('formLivro').reset();
+                carregarLivros();
+            } catch (error) {
+                alert("Erro ao cadastrar livro!");
+            }
+        });
+
+        async function deletarLivro(id) {
+            if(confirm("Tem certeza que deseja excluir este livro?")) {
+                await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                carregarLivros();
+            }
+        }
+
+        carregarLivros();
+    </script>
+</body>
+</html>

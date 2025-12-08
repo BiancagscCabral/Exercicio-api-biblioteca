@@ -1,0 +1,211 @@
+:root {
+    /* Paleta Dark Theme */
+    --bg-page: #121212;       /* Fundo da página (quase preto) */
+    --bg-card: #1e1e1e;       /* Fundo dos cartões (cinza escuro) */
+    --bg-input: #2d2d2d;      /* Fundo dos inputs */
+    --text-primary: #e0e0e0;  /* Texto principal (branco suave) */
+    --text-secondary: #ffffff;/* Texto secundário (cinza claro) */
+    --border-color: #333333;  /* Bordas sutis */
+    
+    /* Cores de Ação */
+    --primary-color: #bb86fc; /* Roxo moderno (ou use #4caf50 para verde) */
+    --primary-hover: #9f66e6;
+    --success-bg: #1b5e20;    /* Fundo verde escuro (badge) */
+    --success-text: #69f0ae;  /* Texto verde claro (badge) */
+    --error-bg: #b00020;      /* Vermelho deletar */
+    --error-text: #be1300;    /* Texto vermelho claro */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif; /* Fontes modernas */
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+img {
+    width: 100px;
+    height: 100px;
+    vertical-align: middle;
+}
+
+h1 {
+    font-weight: 700;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    letter-spacing: -1px;
+    text-align: center;
+    
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Estilo dos Cartões */
+.card {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 24px;
+}
+
+/* Inputs e Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="number"] {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(187, 134, 252, 0.2);
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Botões */
+button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 1rem;
+}
+
+/* Botão Salvar (Verde Moderno) */
+button[type="submit"] {
+    background-color: #00e676;
+    color: #000; /* Texto preto para contraste no verde neon */
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #00c853;
+}
+
+/* Botão Atualizar (Pequeno) */
+h2 button {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 6px 12px;
+}
+
+h2 button:hover {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+}
+
+/* Lista de Livros */
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li {
+    background-color: rgba(255, 255, 255, 0.03); /* Leve destaque */
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+li:hover {
+    border-color: var(--border-color);
+    transform: translateX(4px);
+}
+
+li strong {
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+li small {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Botão Deletar */
+button.delete {
+    background-color: transparent;
+    color: var(--error-text);
+    border: 1px solid rgba(176, 0, 32, 0.3);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+button.delete:hover {
+    background-color: rgba(176, 0, 32, 0.1);
+    border-color: var(--error-text);
+}
+
+/* Badges de Status */
+.badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.disponivel {
+    background-color: rgba(0, 230, 118, 0.15);
+    color: #69f0ae;
+    border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.indisponivel {
+    background-color: rgba(255, 82, 82, 0.15);
+    color: #ff8a80;
+    border: 1px solid rgba(255, 82, 82, 0.3);
+}
