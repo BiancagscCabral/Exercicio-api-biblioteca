@@ -17,7 +17,7 @@ A aplicação gerencia a entidade **Livro** permitindo operações completas de 
 * **Framework:** Express.js
 * **ORM:** TypeORM
 * **Banco de Dados:** SQLite
-* **Ferramenta de Teste:** Insomnia
+* **Ferramenta de Teste:** Insomnia ou ThundeClient (Extensão do VSCODE)
 
 ## 📦 Como Rodar o Projeto
 
