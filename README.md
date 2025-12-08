@@ -45,21 +45,13 @@ A aplicação gerencia a entidade **Livro** permitindo operações completas de 
     
     O servidor iniciará na porta `3000` e o banco de dados `biblioteca.sqlite` será criado automaticamente.
 
----
+## ⚡ Testando com Thunder Client (VS Code)
 
-## 🟣 Testando com o Insomnia
+Para testar a API diretamente no VS Code, utilizamos a extensão **Thunder Client**.
 
-Para testar a API, você pode importar as rotas no **Insomnia** ou criar manualmente as requisições conforme a tabela abaixo:
-
-**URL Base:** `http://localhost:3000`
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| **POST** | `/api/livros` | Cadastra um novo livro |
-| **GET** | `/api/livros` | Lista todos os livros cadastrados |
-| **GET** | `/api/livros/{id}` | Busca os detalhes de um livro pelo ID |
-| **PUT** | `/api/livros/{id}` | Atualiza os dados de um livro |
-| **DELETE** | `/api/livros/{id}` | Remove um livro do sistema |
+1. Instale a extensão "Thunder Client" no VS Code.
+2. Crie uma "New Request".
+3. Configure a URL `http://localhost:3000/api/livros` e o método (GET, POST, etc.) conforme a tabela de rotas acima.
 
 ### Exemplos de JSON (Body)
 
