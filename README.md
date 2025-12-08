@@ -47,9 +47,9 @@ A aplicação gerencia a entidade **Livro** permitindo operações completas de 
 
 ---
 
-## 🟣 Testando com o Insomnia
+## 🟣 Testando com o Insomnia ou Thunder Client
 
-Para testar a API, você pode importar as rotas no **Insomnia** ou criar manualmente as requisições conforme a tabela abaixo:
+Para testar a API, você pode importar as rotas no **Insomnia** ou criar manualmente as requisições no **ThunderClient (Dentro do VsCode)** conforme a tabela abaixo:
 
 **URL Base:** `http://localhost:3000`
 
